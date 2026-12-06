@@ -14,6 +14,36 @@
 
 	const posts: Post[] = [
 		{
+			id: 10,
+			title: {
+				en: 'What Is Life? What a Physicist Saw in a Cell',
+				es: '¿Qué es la Vida? Lo que un Físico Vio en una Célula'
+			},
+			excerpt: {
+				en: 'Schrödinger, heredity, entropy, and what it means to be alive.',
+				es: 'Schrödinger, la herencia, la entropía y qué significa estar vivo.'
+			},
+			date: '2026-12-05',
+			slug: 'que-es-la-vida',
+			path: '/blog/que-es-la-vida',
+			hashtags: ['#biology', '#physics', '#entropy', '#philosophy', '#life']
+		},
+		{
+			id: 9,
+			title: {
+				en: 'How Information Is Measured: Shannon, Entropy, and Error-Correcting Codes',
+				es: 'Cómo se Mide la Información: Shannon, Entropía y Códigos de Corrección'
+			},
+			excerpt: {
+				en: 'What it means for a message to carry "more information", why compression has a hard limit, and how it is possible to communicate without errors over a noisy channel.',
+				es: 'Qué significa que un mensaje tenga "más información", por qué la compresión tiene un límite y cómo es posible comunicarse sin errores por un canal con ruido.'
+			},
+			date: '2026-12-05',
+			slug: 'como-se-mide-la-informacion',
+			path: '/blog/como-se-mide-la-informacion',
+			hashtags: ['#informationtheory', '#mathematics', '#shannon', '#errorcorrection', '#compression']
+		},
+		{
 			id: 8,
 			title: {
 				en: 'The Uncomfortable Economics of Generative AI',
