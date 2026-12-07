@@ -273,17 +273,165 @@ html[data-theme='kanagawa'] {
 	--c-teal-800: #587f79;
 }
 
-/* Respect system preference on first load if no theme saved */
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme]) {
-		--c-base: #1e1e2e;
-		--c-surface: #313244;
-		--c-text: #cdd6f4;
-		--c-subtext1: #bac2de;
-		--c-subtext0: #a6adc8;
-		--c-accent: #89b4fa;
-		--c-accent-hover: #b4befe;
-	}
+/* Everforest Light (medium) */
+html[data-theme='everforest-light'] {
+	--c-base: #fdf6e3;
+	--c-surface: #efebd4;
+	--c-text: #5c6a72;
+	--c-subtext1: #6a7870;
+	--c-subtext0: #7a8478;
+	--c-accent: #3a94c5;
+	--c-accent-hover: #35a77c;
+	/* hues */
+	--c-blue: #3a94c5;
+	--c-blue-600: #3a94c5;
+	--c-blue-700: #3485b1;
+	--c-blue-800: #2e769e;
+	--c-green: #8da101;
+	--c-green-600: #8da101;
+	--c-green-700: #7f9101;
+	--c-green-800: #718101;
+	--c-yellow: #dfa000;
+	--c-yellow-600: #dfa000;
+	--c-yellow-700: #c99000;
+	--c-yellow-800: #b28000;
+	--c-orange: #f57d26;
+	--c-orange-600: #f57d26;
+	--c-orange-700: #dc7022;
+	--c-orange-800: #c4641e;
+	--c-red: #f85552;
+	--c-red-600: #f85552;
+	--c-red-700: #df4c4a;
+	--c-red-800: #c64442;
+	--c-purple: #df69ba;
+	--c-purple-600: #df69ba;
+	--c-purple-700: #c95ea7;
+	--c-purple-800: #b25495;
+	--c-indigo: #3a94c5;
+	--c-indigo-600: #3a94c5;
+	--c-indigo-700: #3485b1;
+	--c-indigo-800: #2e769e;
+	--c-cyan: #35a77c;
+	--c-cyan-600: #35a77c;
+	--c-cyan-700: #309670;
+	--c-cyan-800: #2a8663;
+	--c-teal: #35a77c;
+	--c-teal-600: #35a77c;
+	--c-teal-700: #309670;
+	--c-teal-800: #2a8663;
+}
+
+/* Everforest Dark (medium) */
+html[data-theme='everforest-dark'] {
+	--c-base: #2d353b;
+	--c-surface: #3d484d;
+	--c-text: #d3c6aa;
+	--c-subtext1: #9da9a0;
+	--c-subtext0: #859289;
+	--c-accent: #7fbbb3;
+	--c-accent-hover: #83c092;
+	/* hues */
+	--c-blue: #7fbbb3;
+	--c-blue-600: #7fbbb3;
+	--c-blue-700: #72a8a1;
+	--c-blue-800: #66968f;
+	--c-green: #a7c080;
+	--c-green-600: #a7c080;
+	--c-green-700: #96ad73;
+	--c-green-800: #869a66;
+	--c-yellow: #dbbc7f;
+	--c-yellow-600: #dbbc7f;
+	--c-yellow-700: #c5a972;
+	--c-yellow-800: #af9666;
+	--c-orange: #e69875;
+	--c-orange-600: #e69875;
+	--c-orange-700: #cf8969;
+	--c-orange-800: #b87a5e;
+	--c-red: #e67e80;
+	--c-red-600: #e67e80;
+	--c-red-700: #cf7173;
+	--c-red-800: #b86566;
+	--c-purple: #d699b6;
+	--c-purple-600: #d699b6;
+	--c-purple-700: #c18aa4;
+	--c-purple-800: #ab7a92;
+	--c-indigo: #7fbbb3;
+	--c-indigo-600: #7fbbb3;
+	--c-indigo-700: #72a8a1;
+	--c-indigo-800: #66968f;
+	--c-cyan: #83c092;
+	--c-cyan-600: #83c092;
+	--c-cyan-700: #76ad83;
+	--c-cyan-800: #699a75;
+	--c-teal: #83c092;
+	--c-teal-600: #83c092;
+	--c-teal-700: #76ad83;
+	--c-teal-800: #699a75;
+}
+
+/* Native widgets (scrollbars, form controls) follow the theme brightness */
+html[data-theme='catppuccin-mocha'],
+html[data-theme='gruvbox-dark'],
+html[data-theme='everforest-dark'],
+html[data-theme='kanagawa'] {
+	color-scheme: dark;
+}
+
+/*
+  Code blocks and syntax highlighting.
+  Defaults derive from each theme's hues; themes can override single tokens.
+*/
+:root {
+	--c-code-bg: var(--c-surface);
+	--hl-keyword: var(--c-purple);
+	--hl-string: var(--c-green);
+	--hl-number: var(--c-orange);
+	--hl-comment: var(--c-subtext0);
+	--hl-function: var(--c-blue);
+	--hl-class: var(--c-yellow);
+	--hl-attr: var(--c-cyan);
+	--hl-builtin: var(--c-yellow);
+}
+
+html[data-theme='gruvbox-light'] {
+	--c-code-bg: #f2e5bc;
+	--hl-keyword: #9c7126;
+	--hl-string: #79740e;
+	--hl-number: #8f3f2d;
+	--hl-comment: #928374;
+	--hl-function: #458588;
+	--hl-class: #b57614;
+	--hl-attr: #407e83;
+	--hl-builtin: #b57614;
+}
+
+html[data-theme='gruvbox-dark'] {
+	--hl-keyword: #d79921;
+	--hl-string: #98971a;
+	--hl-number: #fb4934;
+	--hl-comment: #928374;
+	--hl-function: #83a598;
+	--hl-class: #fabd2f;
+	--hl-attr: #8ec07c;
+	--hl-builtin: #fabd2f;
+}
+
+html[data-theme='everforest-light'] {
+	--hl-comment: #939f91;
+	--hl-keyword: #f85552;
+	--hl-function: #8da101;
+	--hl-string: var(--c-cyan);
+	--hl-number: var(--c-purple);
+	--hl-attr: var(--c-blue);
+}
+
+html[data-theme='everforest-dark'] {
+	--hl-comment: #859289;
+	--hl-keyword: #e67e80;
+	--hl-function: #a7c080;
+	--hl-string: var(--c-cyan);
+	--hl-number: var(--c-purple);
+	--hl-attr: var(--c-blue);
 }
 
 /* Base theming */
@@ -661,6 +809,18 @@ h6:hover .header-anchor {
 	background: var(--c-accent);
 	color: var(--c-base);
 	border-left-color: color-mix(in srgb, var(--c-accent) 70%, var(--c-surface));
+}
+.statusbar .seg-mode-hint {
+	background: var(--c-yellow);
+}
+.statusbar .seg-pending {
+	color: var(--c-yellow-700);
+	font-weight: 600;
+	letter-spacing: 0.1em;
+}
+.statusbar .seg-help {
+	font-weight: 700;
+	color: var(--c-accent);
 }
 .statusbar .seg-title {
 	font-weight: 600;

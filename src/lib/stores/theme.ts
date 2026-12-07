@@ -1,49 +1,71 @@
 import { browser } from '$app/environment';
 import { writable } from 'svelte/store';
 
-export type Theme =
-	| 'catppuccin-latte'
-	| 'catppuccin-mocha'
-	| 'gruvbox-light'
-	| 'gruvbox-dark'
-	| 'kanagawa';
+// Single source of truth for the available themes.
+// Keep the id list in sync with the boot script in src/app.html.
+const themeOptions = {
+	'gruvbox-light': { label: 'Gruvbox Light', dark: false },
+	'gruvbox-dark': { label: 'Gruvbox Dark', dark: true },
+	'catppuccin-latte': { label: 'Catppuccin Latte', dark: false },
+	'catppuccin-mocha': { label: 'Catppuccin Mocha', dark: true },
+	'everforest-light': { label: 'Everforest Light', dark: false },
+	'everforest-dark': { label: 'Everforest Dark', dark: true },
+	kanagawa: { label: 'Kanagawa', dark: true }
+} as const;
 
-export const themes: Theme[] = [
-	'gruvbox-light',
-	'gruvbox-dark',
-	'catppuccin-latte',
-	'catppuccin-mocha',
-	'kanagawa'
-];
+export type Theme = keyof typeof themeOptions;
+
+export const themes = Object.keys(themeOptions) as Theme[];
 
 const storageKey = 'theme';
+const defaultLight: Theme = 'catppuccin-latte';
+const defaultDark: Theme = 'catppuccin-mocha';
+
+export function isTheme(value: unknown): value is Theme {
+	return typeof value === 'string' && value in themeOptions;
+}
+
+export function themeLabel(value: Theme): string {
+	return themeOptions[value].label;
+}
+
+export function isDarkTheme(value: Theme): boolean {
+	return themeOptions[value].dark;
+}
 
 function getInitialTheme(): Theme {
-	if (!browser) return 'catppuccin-latte';
+	if (!browser) return defaultLight;
 	const saved = (localStorage.getItem(storageKey) || '').trim();
-	if (themes.includes(saved as Theme)) return saved as Theme;
+	if (isTheme(saved)) return saved;
 	const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-	return prefersDark ? 'catppuccin-mocha' : 'catppuccin-latte';
+	return prefersDark ? defaultDark : defaultLight;
 }
 
 export const theme = writable<Theme>(getInitialTheme());
 
 theme.subscribe((value) => {
 	if (!browser) return;
+	document.documentElement.setAttribute('data-theme', value);
 	try {
 		localStorage.setItem(storageKey, value);
-		document.documentElement.setAttribute('data-theme', value);
 	} catch (error) {
 		console.warn('Failed to persist the selected theme.', error);
 	}
 });
 
-export function nextTheme() {
+function stepTheme(offset: number) {
 	theme.update((current) => {
 		const idx = themes.indexOf(current);
-		const next = themes[(idx + 1) % themes.length];
-		return next;
+		return themes[(idx + offset + themes.length) % themes.length];
 	});
+}
+
+export function nextTheme() {
+	stepTheme(1);
+}
+
+export function previousTheme() {
+	stepTheme(-1);
 }
 
 export function setTheme(value: Theme) {

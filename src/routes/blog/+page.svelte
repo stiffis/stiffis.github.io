@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import type { Pathname } from '$app/types';
 	import { t, language } from '$lib/i18n';
 
 	type Post = {
@@ -8,7 +8,7 @@
 		excerpt: { en: string; es: string };
 		date: string;
 		slug: string;
-		path: string;
+		path: Pathname;
 		hashtags: string[];
 	};
 
@@ -200,6 +200,7 @@
 				<article class="rounded-lg bg-white p-6 shadow-md transition-shadow hover:shadow-lg">
 					<header class="mb-4">
 						<h2 class="mb-2 text-2xl font-semibold text-gray-900">
+							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- post.path is typed as a known Pathname and the site has no base path -->
 							<a href={post.path} class="transition-colors hover:text-blue-600">
 								{getTitle(post)}
 							</a>

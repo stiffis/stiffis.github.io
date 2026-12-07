@@ -25,6 +25,7 @@ export const language = writable<Language>(getInitialLanguage());
 
 language.subscribe((value) => {
 	if (!browser) return;
+	document.documentElement.lang = value;
 	try {
 		localStorage.setItem(storageKey, value);
 	} catch (error) {

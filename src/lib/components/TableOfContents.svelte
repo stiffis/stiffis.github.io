@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
 	import { theme } from '$lib/stores/theme';
 	import { language, t } from '$lib/i18n';
 
@@ -23,7 +24,7 @@
 	async function extractHeadings() {
 		// Wait for DOM to update after language change
 		await tick();
-		
+
 		const headings = document.querySelectorAll('.prose h2, .prose h3, .prose h4');
 		const usedIds: Record<string, number> = {};
 
@@ -47,6 +48,7 @@
 
 		tocItems = items;
 		isVisible = items.length > 0;
+		updateActiveHeading();
 	}
 
 	function updateActiveHeading() {
@@ -71,24 +73,21 @@
 		}
 	}
 
-	onMount(() => {
+	// The TOC lives in a layout, so it is not re-created when moving between
+	// posts: re-read the headings after every navigation and language change.
+	afterNavigate(() => {
 		extractHeadings();
-		updateActiveHeading();
-
-		const handleScroll = () => updateActiveHeading();
-		window.addEventListener('scroll', handleScroll);
-
-		return () => {
-			window.removeEventListener('scroll', handleScroll);
-		};
 	});
 
-	// React to language changes
-	$effect(() => {
-		// Access language to make effect reactive
-		const currentLang = $language;
-		// Re-extract headings when language changes
-		extractHeadings();
+	onMount(() => {
+		const unsubscribe = language.subscribe(() => extractHeadings());
+		const handleScroll = () => updateActiveHeading();
+		window.addEventListener('scroll', handleScroll, { passive: true });
+
+		return () => {
+			unsubscribe();
+			window.removeEventListener('scroll', handleScroll);
+		};
 	});
 
 	// React to theme changes for styling

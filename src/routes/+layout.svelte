@@ -3,38 +3,9 @@
 	import favicon from '$lib/assets/favicon.svg';
 	import Navigation from '$lib/components/Navigation.svelte';
 	import StatusBar from '$lib/components/StatusBar.svelte';
-	import { afterNavigate } from '$app/navigation';
-	import { onMount } from 'svelte';
-	import mermaid from 'mermaid';
-	import { theme } from '$lib/stores/theme';
+	import VimKeys from '$lib/components/VimKeys.svelte';
 
 	let { children } = $props();
-
-	type MermaidTheme = 'default' | 'dark' | 'forest' | 'neutral' | 'base' | null | undefined;
-
-	onMount(() => {
-		const unsubscribe = theme.subscribe((currentTheme) => {
-			let mermaidTheme: MermaidTheme = 'default';
-			if (
-				currentTheme.includes('dark') ||
-				currentTheme.includes('mocha') ||
-				currentTheme.includes('kanagawa')
-			) {
-				mermaidTheme = 'dark';
-			}
-
-			mermaid.initialize({ startOnLoad: false, theme: mermaidTheme });
-			mermaid.run({ nodes: document.querySelectorAll('pre code.language-mermaid') });
-		});
-
-		afterNavigate(() => {
-			mermaid.run({ nodes: document.querySelectorAll('pre code.language-mermaid') });
-		});
-
-		return () => {
-			unsubscribe();
-		};
-	});
 </script>
 
 <svelte:head>
@@ -47,4 +18,5 @@
 		{@render children?.()}
 	</main>
 	<StatusBar />
+	<VimKeys />
 </div>

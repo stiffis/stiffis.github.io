@@ -1,6 +1,6 @@
 <script lang="ts">
 	import MarkdownRenderer from '$lib/components/MarkdownRenderer.svelte';
-	import { language, t } from '$lib/i18n';
+	import { language } from '$lib/i18n';
 
 	const content = {
 		en: {

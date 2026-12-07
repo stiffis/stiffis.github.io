@@ -1,17 +1,12 @@
 <script lang="ts">
-	import { theme, setTheme, themes } from '$lib/stores/theme';
+	import { theme, setTheme, themes, themeLabel, type Theme } from '$lib/stores/theme';
 
 	let open = false;
 	$: current = $theme;
 
-	function labelOf(value: string) {
-		return value
-			.replace('catppuccin-', 'Catppuccin ')
-			.replace('-', ' ')
-			.replace(/^./, (c) => c.toUpperCase());
-	}
+	const labelOf = (value: Theme) => themeLabel(value);
 
-	function choose(value: (typeof themes)[number]) {
+	function choose(value: Theme) {
 		setTheme(value);
 		open = false;
 	}

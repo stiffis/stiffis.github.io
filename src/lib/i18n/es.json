@@ -44,5 +44,28 @@
 		"select": "Seleccionar idioma",
 		"en": "English",
 		"es": "Español"
+	},
+	"vim": {
+		"title": "Atajos de teclado",
+		"intro": "Teclas estilo Vim. Se ignoran mientras escribes en un campo de texto.",
+		"close": "Pulsa Esc o ? para cerrar",
+		"keys": {
+			"scroll": "Bajar / subir",
+			"halfPage": "Media página abajo / arriba",
+			"topBottom": "Inicio / final de la página",
+			"sections": "Sección siguiente / anterior",
+			"history": "Atrás / adelante",
+			"hints": "Mostrar etiquetas en los enlaces y teclear sus letras para abrirlos",
+			"home": "Ir al inicio",
+			"blog": "Ir al blog",
+			"coolStuff": "Ir a cool stuff",
+			"contact": "Ir a contacto",
+			"up": "Subir un nivel",
+			"theme": "Tema siguiente / anterior",
+			"language": "Cambiar idioma",
+			"search": "Ir al buscador",
+			"help": "Mostrar u ocultar esta ayuda",
+			"escape": "Cancelar, salir de un campo de texto"
+		}
 	}
 }

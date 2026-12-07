@@ -43,5 +43,28 @@
 		"select": "Select language",
 		"en": "English",
 		"es": "Español"
+	},
+	"vim": {
+		"title": "Keyboard shortcuts",
+		"intro": "Vim-style keys. They are ignored while you type in a text field.",
+		"close": "Press Esc or ? to close",
+		"keys": {
+			"scroll": "Scroll down / up",
+			"halfPage": "Half page down / up",
+			"topBottom": "Top / bottom of the page",
+			"sections": "Next / previous section",
+			"history": "Back / forward",
+			"hints": "Show link hints, then type the letters to follow a link",
+			"home": "Go to home",
+			"blog": "Go to blog",
+			"coolStuff": "Go to cool stuff",
+			"contact": "Go to contact",
+			"up": "Go up one level",
+			"theme": "Next / previous theme",
+			"language": "Switch language",
+			"search": "Focus search",
+			"help": "Show or hide this help",
+			"escape": "Cancel, leave a text field"
+		}
 	}
 }

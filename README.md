@@ -4,7 +4,8 @@ Sitio estático con SvelteKit 2 + Svelte 5 (Runes) y Vite 7. Incluye theming mul
 
 ## Características
 
-- Temas: Catppuccin (Latte/Mocha), Gruvbox (Light/Dark) y Kanagawa.
+- Temas: Catppuccin (Latte/Mocha), Gruvbox (Light/Dark), Everforest (Light/Dark) y Kanagawa.
+- Navegación con teclas estilo Vim (`?` muestra la ayuda).
 - Status Bar fija inferior: ruta actual (copiable), hora, estado de red y cambio rápido de tema.
 - Estilos consistentes tipo “terminal” y utilidades de color por tono (`-600/-700/-800`).
 - Generación estática con `@sveltejs/adapter-static` lista para hosting estático.
@@ -46,8 +47,29 @@ Sitio estático con SvelteKit 2 + Svelte 5 (Runes) y Vite 7. Incluye theming mul
 ## Temas
 
 - El tema activo se aplica en `<html data-theme="...">` y se persiste en `localStorage`.
-- Store: `theme` en `src/lib/stores/theme.ts` con helpers `setTheme` y `nextTheme`.
+- Store: `theme` en `src/lib/stores/theme.ts` (lista de temas, nombres y si son oscuros) con helpers `setTheme`, `nextTheme` y `previousTheme`.
+- Para añadir un tema: agrégalo en `theme.ts`, en la lista del script inicial de `src/app.html` y define su paleta en `src/app.css` (`--c-*`; los colores de sintaxis `--hl-*` y `--c-code-bg` son opcionales).
 - Componente: `ThemeToggle.svelte` (selector) y Status Bar (cambio rápido por clic).
+
+## Atajos de teclado (Vim)
+
+Componente `src/lib/components/VimKeys.svelte`. Se ignoran mientras escribes en un campo de texto.
+
+| Teclas | Acción |
+|---|---|
+| `j` / `k` | Bajar / subir |
+| `d` / `u` | Media página abajo / arriba |
+| `gg` / `G` | Inicio / final de la página |
+| `]]` / `[[` | Sección siguiente / anterior |
+| `H` / `L` | Atrás / adelante |
+| `f` | Etiquetas en los enlaces; teclea las letras para abrir uno |
+| `gh` `gb` `gs` `gc` | Inicio, blog, cool stuff, contacto |
+| `gu` | Subir un nivel |
+| `t` / `T` | Tema siguiente / anterior |
+| `i` | Cambiar idioma |
+| `/` | Ir al buscador |
+| `?` | Mostrar u ocultar la ayuda |
+| `Esc` | Cancelar, salir de un campo de texto |
 
 ## Status Bar
 

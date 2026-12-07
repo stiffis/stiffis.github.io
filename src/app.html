@@ -11,7 +11,22 @@
 				const prefersDark =
 					window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 				const fallback = prefersDark ? 'catppuccin-mocha' : 'catppuccin-latte';
-				document.documentElement.setAttribute('data-theme', saved || fallback);
+				// Keep in sync with src/lib/stores/theme.ts
+				const known = [
+					'gruvbox-light',
+					'gruvbox-dark',
+					'catppuccin-latte',
+					'catppuccin-mocha',
+					'everforest-light',
+					'everforest-dark',
+					'kanagawa'
+				];
+				document.documentElement.setAttribute(
+					'data-theme',
+					known.includes(saved) ? saved : fallback
+				);
+				const lang = localStorage.getItem('language');
+				if (lang === 'en' || lang === 'es') document.documentElement.lang = lang;
 			} catch {}
 		</script>
 		%sveltekit.head%

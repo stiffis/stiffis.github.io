@@ -2,47 +2,36 @@
 	import { page } from '$app/stores';
 	import { browser } from '$app/environment';
 	import { beforeNavigate, afterNavigate } from '$app/navigation';
-	import { theme, nextTheme } from '$lib/stores/theme';
+	import { onMount } from 'svelte';
+	import { theme, nextTheme, themeLabel } from '$lib/stores/theme';
+	import { vimMode, vimPending, vimHelpOpen } from '$lib/stores/vim';
 
 	let time = $state(new Date());
-	let timer: number | undefined;
 	let isNavigating = $state(false);
 	let online = $state(true);
 	let copied = $state(false);
 
-	$effect.pre(() => {
-		// Clock tick
-		timer = setInterval(() => (time = new Date()), 1000) as unknown as number;
+	// Navigation indicator (must be registered during component init)
+	beforeNavigate(() => (isNavigating = true));
+	afterNavigate(() => (isNavigating = false));
 
-		if (browser) {
-			// Online/offline
-			online = navigator.onLine;
-			const onOn = () => (online = true);
-			const onOff = () => (online = false);
-			window.addEventListener('online', onOn);
-			window.addEventListener('offline', onOff);
+	onMount(() => {
+		const timer = setInterval(() => (time = new Date()), 1000);
 
-			// Navigation indicator
-			beforeNavigate(() => (isNavigating = true));
-			afterNavigate(() => (isNavigating = false));
+		online = navigator.onLine;
+		const onOn = () => (online = true);
+		const onOff = () => (online = false);
+		window.addEventListener('online', onOn);
+		window.addEventListener('offline', onOff);
 
-			return () => {
-				clearInterval(timer);
-				window.removeEventListener('online', onOn);
-				window.removeEventListener('offline', onOff);
-			};
-		}
-
-		return () => clearInterval(timer);
+		return () => {
+			clearInterval(timer);
+			window.removeEventListener('online', onOn);
+			window.removeEventListener('offline', onOff);
+		};
 	});
 
 	const currentTheme = $derived($theme);
-	function themeLabel(v: string) {
-		return v
-			.replace('catppuccin-', 'Catppuccin ')
-			.replace('-', ' ')
-			.replace(/^./, (c) => c.toUpperCase());
-	}
 
 	async function copyCurrentPath() {
 		if (!browser) return;
@@ -58,7 +47,10 @@
 
 <div class="statusbar" role="contentinfo" aria-label="Barra de estado" class:loading={isNavigating}>
 	<div class="sb-left">
-		<span class="seg seg-mode">NORMAL</span>
+		<span class="seg seg-mode" class:seg-mode-hint={$vimMode === 'HINT'}>{$vimMode}</span>
+		{#if $vimPending}
+			<span class="seg seg-pending" aria-live="polite">{$vimPending}</span>
+		{/if}
 		<span class="seg seg-title">Caffeine Overflow</span>
 	</div>
 	<div class="sb-center truncate">
@@ -83,6 +75,14 @@
 			onclick={nextTheme}
 		>
 			{themeLabel(currentTheme)}
+		</button>
+		<button
+			class="seg seg-help clickable"
+			title="Atajos de teclado (?)"
+			aria-haspopup="dialog"
+			onclick={() => vimHelpOpen.update((open) => !open)}
+		>
+			?
 		</button>
 		<span class="seg seg-time" aria-live="polite">
 			{time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}

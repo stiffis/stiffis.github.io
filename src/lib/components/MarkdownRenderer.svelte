@@ -1,158 +1,184 @@
-<script lang="ts">
-	import { onMount } from 'svelte';
-	import { theme } from '$lib/stores/theme';
-	import { get } from 'svelte/store';
-	import { marked } from 'marked';
+<script module lang="ts">
+	import { Marked } from 'marked';
 	import hljs from 'highlight.js/lib/core';
-	import javascript from 'highlight.js/lib/languages/javascript';
-	import typescript from 'highlight.js/lib/languages/typescript';
-	import json from 'highlight.js/lib/languages/json';
 	import bash from 'highlight.js/lib/languages/bash';
-	import css from 'highlight.js/lib/languages/css';
-	import xml from 'highlight.js/lib/languages/xml';
-	import python from 'highlight.js/lib/languages/python';
-	import r from 'highlight.js/lib/languages/r';
 	import c from 'highlight.js/lib/languages/c';
 	import cpp from 'highlight.js/lib/languages/cpp';
-	import java from 'highlight.js/lib/languages/java';
-	import rust from 'highlight.js/lib/languages/rust';
+	import css from 'highlight.js/lib/languages/css';
 	import go from 'highlight.js/lib/languages/go';
-	import sql from 'highlight.js/lib/languages/sql';
+	import java from 'highlight.js/lib/languages/java';
+	import javascript from 'highlight.js/lib/languages/javascript';
+	import json from 'highlight.js/lib/languages/json';
 	import markdown from 'highlight.js/lib/languages/markdown';
+	import python from 'highlight.js/lib/languages/python';
+	import r from 'highlight.js/lib/languages/r';
+	import rust from 'highlight.js/lib/languages/rust';
+	import sql from 'highlight.js/lib/languages/sql';
+	import typescript from 'highlight.js/lib/languages/typescript';
+	import xml from 'highlight.js/lib/languages/xml';
 
 	const languages = {
-		javascript,
-		typescript,
-		json,
 		bash,
-		css,
-		xml,
-		python,
-		r,
 		c,
 		cpp,
-		java,
-		rust,
+		css,
 		go,
+		java,
+		javascript,
+		json,
+		markdown,
+		python,
+		r,
+		rust,
 		sql,
-		markdown
-	} as const;
+		typescript,
+		xml
+	};
 
-	Object.entries(languages).forEach(([name, loader]) => {
-		if (!hljs.listLanguages().includes(name)) {
-			hljs.registerLanguage(name, loader);
+	for (const [name, definition] of Object.entries(languages)) {
+		if (!hljs.getLanguage(name)) hljs.registerLanguage(name, definition);
+	}
+
+	const htmlEscapes: Record<string, string> = {
+		'&': '&amp;',
+		'<': '&lt;',
+		'>': '&gt;',
+		'"': '&quot;',
+		"'": '&#39;'
+	};
+
+	function escapeHtml(text: string) {
+		return text.replace(/[&<>"']/g, (ch) => htmlEscapes[ch]);
+	}
+
+	function decodeEntities(text: string) {
+		return text
+			.replace(/&quot;/g, '"')
+			.replace(/&#39;/g, "'")
+			.replace(/&lt;/g, '<')
+			.replace(/&gt;/g, '>')
+			.replace(/&amp;/g, '&');
+	}
+
+	export function slugify(text: string) {
+		return text
+			.normalize('NFKD')
+			.toLowerCase()
+			.trim()
+			.replace(/\p{Diacritic}/gu, '')
+			.replace(/[^\p{Letter}\p{Number}\s-]/gu, '')
+			.replace(/\s+/g, '-')
+			.replace(/-+/g, '-')
+			.replace(/^-|-$/g, '');
+	}
+
+	// Reset on every render so ids are stable and unique per document.
+	let usedSlugs: Record<string, number> = {};
+
+	const markdownParser = new Marked({ gfm: true, breaks: true });
+
+	markdownParser.use({
+		renderer: {
+			// Highlight at render time so prerendered HTML already has colors,
+			// and re-renders (e.g. a language switch) never lose them.
+			code({ text, lang }) {
+				const language = (lang ?? '').trim().split(/\s+/)[0].toLowerCase();
+
+				if (language === 'mermaid') {
+					return `<div class="mermaid-diagram" data-mermaid="${escapeHtml(text)}"><pre><code>${escapeHtml(text)}</code></pre></div>\n`;
+				}
+
+				if (language && hljs.getLanguage(language)) {
+					const highlighted = hljs.highlight(text, { language, ignoreIllegals: true }).value;
+					return `<pre><code class="hljs language-${language}">${highlighted}</code></pre>\n`;
+				}
+
+				return `<pre><code class="hljs">${escapeHtml(text)}</code></pre>\n`;
+			},
+
+			// Stable ids so the table of contents and #anchors work without JS.
+			heading({ tokens, depth }) {
+				const inner = this.parser.parseInline(tokens);
+				const base = slugify(decodeEntities(inner.replace(/<[^>]*>/g, ''))) || 'section';
+				const seen = usedSlugs[base] ?? 0;
+				usedSlugs[base] = seen + 1;
+				const id = seen === 0 ? base : `${base}-${seen + 1}`;
+				return `<h${depth} id="${id}">${inner}</h${depth}>\n`;
+			},
+
+			// External links open in a new tab.
+			link({ href, title, tokens }) {
+				const inner = this.parser.parseInline(tokens);
+				const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
+				const external = /^https?:\/\//i.test(href)
+					? ' target="_blank" rel="noopener noreferrer"'
+					: '';
+				return `<a href="${escapeHtml(href)}"${titleAttr}${external}>${inner}</a>`;
+			}
 		}
 	});
 
-	// Theme colors for syntax highlighting - defined as constants for reactivity
-	const themeColors = {
-		'catppuccin-latte': {
-			codeBg: '#e6e9ef',
-			hlKeyword: '#8839ef',
-			hlString: '#40a02b',
-			hlNumber: '#fe640b',
-			hlComment: '#6c6f85',
-			hlFunction: '#1e66f5',
-			hlClass: '#df8e1d',
-			hlAttr: '#04a5e5',
-			hlBuiltin: '#df8e1d'
-		},
-		'catppuccin-mocha': {
-			codeBg: '#313244',
-			hlKeyword: '#cba6f7',
-			hlString: '#a6e3a1',
-			hlNumber: '#fab387',
-			hlComment: '#6c7086',
-			hlFunction: '#89b4fa',
-			hlClass: '#f9e2af',
-			hlAttr: '#89dceb',
-			hlBuiltin: '#f9e2af'
-		},
-		'gruvbox-light': {
-			codeBg: '#f2e5bc',
-			hlKeyword: '#9c7126',
-			hlString: '#79740e',
-			hlNumber: '#8f3f2d',
-			hlComment: '#928374',
-			hlFunction: '#458588',
-			hlClass: '#b57614',
-			hlAttr: '#407e83',
-			hlBuiltin: '#b57614'
-		},
-		'gruvbox-dark': {
-			codeBg: '#3c3836',
-			hlKeyword: '#d79921',
-			hlString: '#98971a',
-			hlNumber: '#fb4934',
-			hlComment: '#928374',
-			hlFunction: '#83a598',
-			hlClass: '#fabd2f',
-			hlAttr: '#8ec07c',
-			hlBuiltin: '#fabd2f'
-		},
-		kanagawa: {
-			codeBg: '#2a2a37',
-			hlKeyword: '#957fb8',
-			hlString: '#98bb6c',
-			hlNumber: '#ffa066',
-			hlComment: '#a6a69c',
-			hlFunction: '#7e9cd8',
-			hlClass: '#e6c384',
-			hlAttr: '#7fb4ca',
-			hlBuiltin: '#e6c384'
+	export function renderMarkdown(source: string): string {
+		usedSlugs = {};
+		return markdownParser.parse(source, { async: false });
+	}
+
+	let diagramCount = 0;
+
+	async function renderDiagrams(root: HTMLElement, dark: boolean) {
+		const nodes = Array.from(root.querySelectorAll<HTMLElement>('[data-mermaid]'));
+		if (nodes.length === 0) return;
+
+		const { default: mermaid } = await import('mermaid');
+		mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default' });
+
+		for (const node of nodes) {
+			try {
+				const { svg } = await mermaid.render(
+					`mermaid-diagram-${++diagramCount}`,
+					node.dataset.mermaid ?? ''
+				);
+				node.innerHTML = svg;
+			} catch (error) {
+				console.warn('Failed to render a mermaid diagram.', error);
+			}
 		}
-	};
+	}
+</script>
+
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { theme, isDarkTheme } from '$lib/stores/theme';
 
 	let { content = '' }: { content: string } = $props();
 
-	let container: HTMLElement;
-	let currentTheme = get(theme);
+	let container: HTMLElement | undefined = $state();
 
-	marked.setOptions({
-		breaks: true,
-		gfm: true
+	// Pages are prerendered in English, and Svelte does not patch {@html}
+	// during hydration. Re-create the body once mounted so the visitor's
+	// language (and any other client-only state) is shown.
+	let hydrated = $state(false);
+	onMount(() => {
+		hydrated = true;
 	});
 
-	function highlightCode() {
-		if (!container) return;
-		const blocks = container.querySelectorAll('pre code');
-		blocks.forEach((block) => {
-			block.removeAttribute('data-highlighted');
-			block.classList.remove('hljs');
-			hljs.highlightElement(block as HTMLElement);
-		});
-	}
+	const html = $derived(renderMarkdown(content));
 
-	// Reactive effect to update CSS variables when theme changes
+	// Mermaid is heavy: load it only when a page has diagrams, and redraw
+	// them when the theme or the content changes.
 	$effect(() => {
-		if (container) {
-			const colors = themeColors[currentTheme] || themeColors['catppuccin-mocha'];
-			container.style.setProperty('--prose-code-bg', colors.codeBg);
-			container.style.setProperty('--prose-hl-keyword', colors.hlKeyword);
-			container.style.setProperty('--prose-hl-string', colors.hlString);
-			container.style.setProperty('--prose-hl-number', colors.hlNumber);
-			container.style.setProperty('--prose-hl-comment', colors.hlComment);
-			container.style.setProperty('--prose-hl-function', colors.hlFunction);
-			container.style.setProperty('--prose-hl-class', colors.hlClass);
-			container.style.setProperty('--prose-hl-attr', colors.hlAttr);
-			container.style.setProperty('--prose-hl-builtin', colors.hlBuiltin);
-			highlightCode();
+		const dark = isDarkTheme($theme);
+		if (container && hydrated && html.includes('data-mermaid')) {
+			renderDiagrams(container, dark);
 		}
 	});
-
-	// Subscribe to theme changes
-	onMount(() => {
-		const unsubscribe = theme.subscribe((value) => {
-			currentTheme = value;
-		});
-		return () => unsubscribe();
-	});
-
-	let renderedContent = $derived(marked.parse(content));
 </script>
 
 <article class="prose" bind:this={container}>
-	{@html renderedContent}
+	{#key hydrated}
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -- the markdown is authored in this repo -->
+		{@html html}
+	{/key}
 </article>
 
 <style>
@@ -162,16 +188,16 @@
 		--prose-link: var(--c-accent);
 		--prose-accent: var(--c-yellow);
 		--prose-border: var(--c-surface);
-		/* These are set reactively via JS $effect for instant theme switching */
-		--prose-code-bg: var(--c-surface);
-		--prose-hl-keyword: var(--c-purple);
-		--prose-hl-string: var(--c-green);
-		--prose-hl-number: var(--c-orange);
-		--prose-hl-comment: var(--c-subtext0);
-		--prose-hl-function: var(--c-blue);
-		--prose-hl-class: var(--c-yellow);
-		--prose-hl-attr: var(--c-cyan);
-		--prose-hl-builtin: var(--c-yellow);
+		/* Defined per theme in app.css */
+		--prose-code-bg: var(--c-code-bg);
+		--prose-hl-keyword: var(--hl-keyword);
+		--prose-hl-string: var(--hl-string);
+		--prose-hl-number: var(--hl-number);
+		--prose-hl-comment: var(--hl-comment);
+		--prose-hl-function: var(--hl-function);
+		--prose-hl-class: var(--hl-class);
+		--prose-hl-attr: var(--hl-attr);
+		--prose-hl-builtin: var(--hl-builtin);
 
 		max-width: 65ch;
 		margin-inline: auto;
@@ -206,10 +232,19 @@
 		padding-bottom: 0.25rem;
 	}
 
-	.prose :global(h3) { font-size: 1.25rem; }
-	.prose :global(h4) { font-size: 1.125rem; }
-	.prose :global(h5) { font-size: 1rem; }
-	.prose :global(h6) { font-size: 0.875rem; color: var(--prose-secondary); }
+	.prose :global(h3) {
+		font-size: 1.25rem;
+	}
+	.prose :global(h4) {
+		font-size: 1.125rem;
+	}
+	.prose :global(h5) {
+		font-size: 1rem;
+	}
+	.prose :global(h6) {
+		font-size: 0.875rem;
+		color: var(--prose-secondary);
+	}
 
 	/* Paragraphs */
 	.prose :global(p) {
@@ -235,8 +270,12 @@
 		padding-left: 1.5rem;
 	}
 
-	.prose :global(ul) { list-style-type: disc; }
-	.prose :global(ol) { list-style-type: decimal; }
+	.prose :global(ul) {
+		list-style-type: disc;
+	}
+	.prose :global(ol) {
+		list-style-type: decimal;
+	}
 
 	.prose :global(li) {
 		margin-bottom: 0.5rem;
@@ -248,8 +287,12 @@
 		margin-bottom: 0;
 	}
 
-	.prose :global(ul ul) { list-style-type: circle; }
-	.prose :global(ul ul ul) { list-style-type: square; }
+	.prose :global(ul ul) {
+		list-style-type: circle;
+	}
+	.prose :global(ul ul ul) {
+		list-style-type: square;
+	}
 
 	/* Code - inline */
 	.prose :global(code:not(pre code)) {
@@ -283,7 +326,7 @@
 		color: var(--prose-primary);
 	}
 
-	/* Syntax highlighting - uses CSS vars set reactively */
+	/* Syntax highlighting - colors come from the active theme */
 	.prose :global(.hljs) {
 		color: var(--prose-primary);
 		background: transparent;
@@ -295,7 +338,9 @@
 	.prose :global(.hljs-section),
 	.prose :global(.hljs-link),
 	.prose :global(.hljs-template-variable),
-	.prose :global(.hljs-variable) { color: var(--prose-hl-keyword); }
+	.prose :global(.hljs-variable) {
+		color: var(--prose-hl-keyword);
+	}
 
 	.prose :global(.hljs-string),
 	.prose :global(.hljs-title),
@@ -304,31 +349,50 @@
 	.prose :global(.hljs-attribute),
 	.prose :global(.hljs-symbol),
 	.prose :global(.hljs-bullet),
-	.prose :global(.hljs-addition) { color: var(--prose-hl-string); }
+	.prose :global(.hljs-addition) {
+		color: var(--prose-hl-string);
+	}
 
 	.prose :global(.hljs-comment),
 	.prose :global(.hljs-quote),
 	.prose :global(.hljs-deletion),
-	.prose :global(.hljs-meta) { color: var(--prose-hl-comment); font-style: italic; }
+	.prose :global(.hljs-meta) {
+		color: var(--prose-hl-comment);
+		font-style: italic;
+	}
 
 	.prose :global(.hljs-number),
 	.prose :global(.hljs-regexp),
 	.prose :global(.hljs-selector-id),
-	.prose :global(.hljs-selector-class) { color: var(--prose-hl-number); }
+	.prose :global(.hljs-selector-class) {
+		color: var(--prose-hl-number);
+	}
 
 	.prose :global(.hljs-function),
-	.prose :global(.hljs-title.function_) { color: var(--prose-hl-function); }
+	.prose :global(.hljs-title.function_) {
+		color: var(--prose-hl-function);
+	}
 
 	.prose :global(.hljs-built_in),
-	.prose :global(.hljs-class .hljs-title) { color: var(--prose-hl-builtin); }
+	.prose :global(.hljs-class .hljs-title) {
+		color: var(--prose-hl-builtin);
+	}
 
 	.prose :global(.hljs-attr),
-	.prose :global(.hljs-params) { color: var(--prose-hl-attr); }
+	.prose :global(.hljs-params) {
+		color: var(--prose-hl-attr);
+	}
 
-	.prose :global(.hljs-tag) { color: var(--prose-hl-keyword); }
+	.prose :global(.hljs-tag) {
+		color: var(--prose-hl-keyword);
+	}
 
-	.prose :global(.hljs-emphasis) { font-style: italic; }
-	.prose :global(.hljs-strong) { font-weight: bold; }
+	.prose :global(.hljs-emphasis) {
+		font-style: italic;
+	}
+	.prose :global(.hljs-strong) {
+		font-weight: bold;
+	}
 
 	/* Blockquotes */
 	.prose :global(blockquote) {
@@ -382,7 +446,9 @@
 		border-radius: 0.5rem;
 		margin: 1.5rem auto;
 		display: block;
-		box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+		box-shadow:
+			0 4px 6px -1px rgb(0 0 0 / 0.1),
+			0 2px 4px -2px rgb(0 0 0 / 0.1);
 	}
 
 	/* Horizontal rule */
@@ -409,9 +475,15 @@
 			font-size: 0.9375rem;
 		}
 
-		.prose :global(h1) { font-size: 1.75rem; }
-		.prose :global(h2) { font-size: 1.375rem; }
-		.prose :global(h3) { font-size: 1.125rem; }
+		.prose :global(h1) {
+			font-size: 1.75rem;
+		}
+		.prose :global(h2) {
+			font-size: 1.375rem;
+		}
+		.prose :global(h3) {
+			font-size: 1.125rem;
+		}
 
 		.prose :global(pre) {
 			margin-inline: -1rem;
