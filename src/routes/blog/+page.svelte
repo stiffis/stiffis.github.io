@@ -38,7 +38,7 @@
 				en: 'The 37% rule, the stable marriage problem, and what mathematics can say about choosing someone.',
 				es: 'La regla del 37%, el problema del matrimonio estable y lo que las matemáticas pueden decir sobre elegir a alguien.'
 			},
-			date: '2026-12-07',
+			date: '2026-12-06',
 			slug: 'el-amor-segun-los-algoritmos',
 			path: '/blog/el-amor-segun-los-algoritmos',
 			hashtags: ['#love', '#algorithms', '#mathematics', '#gametheory']
@@ -53,7 +53,7 @@
 				en: 'Einstein, a letter of condolence, and whether every moment of our lives is still there.',
 				es: 'Einstein, una carta de pésame y la pregunta de si cada momento de nuestra vida sigue ahí.'
 			},
-			date: '2026-12-07',
+			date: '2026-12-06',
 			slug: 'el-pasado-sigue-existiendo',
 			path: '/blog/el-pasado-sigue-existiendo',
 			hashtags: ['#philosophy', '#metaphysics', '#time', '#physics', '#life']
