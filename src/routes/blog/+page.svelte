@@ -204,7 +204,7 @@
 
 <svelte:head>
 	<title>Blog - Caffeine Overflow</title>
-	<meta name="description" content="Personal blog with articles about development and technology" />
+	<meta name="description" content="Ciencia, filosofía y otras cosas que no me dejan dormir" />
 </svelte:head>
 
 <div class="mx-auto max-w-4xl px-4 py-8">

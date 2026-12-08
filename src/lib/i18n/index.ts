@@ -12,7 +12,8 @@ export const translations: Record<Language, typeof en> = { en, es };
 const storageKey = 'language';
 
 function getInitialLanguage(): Language {
-	if (!browser) return 'en';
+	// Prerendered HTML (and link previews) use Spanish
+	if (!browser) return 'es';
 	const saved = (localStorage.getItem(storageKey) || '').trim();
 	if (languages.includes(saved as Language)) return saved as Language;
 	// Try to detect browser language
