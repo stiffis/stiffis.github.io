@@ -45,7 +45,7 @@ Almost everything he published in the following years can be read as a conversat
 
 Regine married Johan Frederik Schlegel in 1847. In 1855 her husband was appointed governor of the Danish West Indies, and before setting off she passed Kierkegaard in the street, in Copenhagen. They had not spoken in fourteen years. She said only: "God bless you; may all go well with you." He bowed. They never saw each other again.
 
-Kierkegaard died that same year, at 42. In his will he left everything he had to Regine. She, already old, is credited with having said that he had sacrificed her to God.
+Kierkegaard died that same year, at 42. In his will he left everything he had to Regine.
 
 ## Sartre and Beauvoir: Paris, 1929
 
@@ -133,7 +133,7 @@ Casi todo lo que publicó en los años siguientes puede leerse como una conversa
 
 Regine se casó con Johan Frederik Schlegel en 1847. En 1855 nombraron a su marido gobernador de las Antillas Danesas, y antes de partir ella se cruzó con Kierkegaard en una calle de Copenhague. No se habían hablado en catorce años. Ella le dijo solo: "Que Dios te bendiga, que te vaya bien." Él hizo una reverencia. No volvieron a verse.
 
-Kierkegaard murió ese mismo año, a los 42. En su testamento le dejó a Regine todo lo que tenía. A ella, ya anciana, se le atribuye haber dicho que él la había sacrificado a Dios.
+Kierkegaard murió ese mismo año, a los 42. En su testamento le dejó a Regine todo lo que tenía.
 
 ## Sartre y Beauvoir: París, 1929
 

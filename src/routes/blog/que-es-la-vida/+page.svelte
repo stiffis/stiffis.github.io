@@ -81,7 +81,7 @@ Heraclitus said you cannot step into the same river twice. The river is still th
 
 Seen this way, the death Schrödinger talked about, equilibrium, would be the moment the eddy stops holding itself together: the water keeps flowing, but no longer forms anything.
 
-The book ends with a strange epilogue in which Schrödinger leaves physics behind and writes about free will and consciousness, with ideas taken from Hindu Vedanta. As the story goes, the first publisher did not like it, and the book ended up being published by Cambridge University Press. It is the least cited part, and you can tell he is thinking out loud there, without the confidence of the rest. I like that he kept it.
+The book ends with a strange epilogue in which Schrödinger leaves physics behind and writes about free will and consciousness, with ideas taken from Hindu Vedanta. In Catholic Ireland that did not go down well: the Dublin publisher he had arranged the book with warned him it would not publish it with that epilogue, and in the end it came out with Cambridge University Press. It is the least cited part, and you can tell he is thinking out loud there, without the confidence of the rest. I like that he kept it.
 
 ---
 
@@ -175,7 +175,7 @@ Heráclito decía que no puedes bañarte dos veces en el mismo río. El río sig
 
 Visto así, la muerte de la que hablaba Schrödinger, el equilibrio, sería el momento en que el remolino deja de sostenerse: el agua sigue pasando, pero ya sin formar nada.
 
-El libro termina con un epílogo raro, en el que Schrödinger deja la física y escribe sobre el libre albedrío y la conciencia, con ideas tomadas del Vedanta hindú. Según se cuenta, a la primera editorial no le gustó, y el libro terminó publicándose en Cambridge University Press. Es la parte menos citada, y se nota que ahí está pensando en voz alta, sin la seguridad del resto. Me gusta que la haya dejado.
+El libro termina con un epílogo raro, en el que Schrödinger deja la física y escribe sobre el libre albedrío y la conciencia, con ideas tomadas del Vedanta hindú. En la Irlanda católica de entonces eso no cayó bien: la editorial de Dublín con la que había acordado el libro le advirtió que no lo publicaría con ese epílogo, y al final salió en Cambridge University Press. Es la parte menos citada, y se nota que ahí está pensando en voz alta, sin la seguridad del resto. Me gusta que la haya dejado.
 
 ---
 
