@@ -14,6 +14,21 @@
 
 	const posts: Post[] = [
 		{
+			id: 11,
+			title: {
+				en: 'Does the Past Still Exist?',
+				es: '¿El Pasado Sigue Existiendo?'
+			},
+			excerpt: {
+				en: 'Einstein, a letter of condolence, and whether every moment of our lives is still there.',
+				es: 'Einstein, una carta de pésame y la pregunta de si cada momento de nuestra vida sigue ahí.'
+			},
+			date: '2026-12-07',
+			slug: 'el-pasado-sigue-existiendo',
+			path: '/blog/el-pasado-sigue-existiendo',
+			hashtags: ['#philosophy', '#metaphysics', '#time', '#physics', '#life']
+		},
+		{
 			id: 10,
 			title: {
 				en: 'What Is Life? What a Physicist Saw in a Cell',
