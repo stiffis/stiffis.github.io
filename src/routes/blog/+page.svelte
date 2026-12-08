@@ -14,6 +14,36 @@
 
 	const posts: Post[] = [
 		{
+			id: 13,
+			title: {
+				en: 'Philosophers in Love',
+				es: 'Filósofos Enamorados'
+			},
+			excerpt: {
+				en: 'Abelard and Heloise, Kierkegaard and Regine, Sartre and Beauvoir: three ways of living the tension between love and freedom.',
+				es: 'Abelardo y Eloísa, Kierkegaard y Regine, Sartre y Beauvoir: tres maneras de vivir la tensión entre el amor y la libertad.'
+			},
+			date: '2026-12-07',
+			slug: 'filosofos-enamorados',
+			path: '/blog/filosofos-enamorados',
+			hashtags: ['#love', '#philosophy', '#history', '#life']
+		},
+		{
+			id: 12,
+			title: {
+				en: 'Love According to Algorithms',
+				es: 'El Amor Según los Algoritmos'
+			},
+			excerpt: {
+				en: 'The 37% rule, the stable marriage problem, and what mathematics can say about choosing someone.',
+				es: 'La regla del 37%, el problema del matrimonio estable y lo que las matemáticas pueden decir sobre elegir a alguien.'
+			},
+			date: '2026-12-07',
+			slug: 'el-amor-segun-los-algoritmos',
+			path: '/blog/el-amor-segun-los-algoritmos',
+			hashtags: ['#love', '#algorithms', '#mathematics', '#gametheory']
+		},
+		{
 			id: 11,
 			title: {
 				en: 'Does the Past Still Exist?',
