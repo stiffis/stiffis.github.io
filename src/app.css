@@ -827,6 +827,7 @@ h6:hover .header-anchor {
 }
 .statusbar .sb-center {
 	justify-content: center;
+	min-width: 0;
 }
 .statusbar .sb-right {
 	justify-content: flex-end;
@@ -877,6 +878,52 @@ h6:hover .header-anchor {
 	}
 	to {
 		background-position: 200% 0;
+	}
+}
+
+/* Small screens: keep only what fits in the status bar */
+@media (max-width: 640px) {
+	.statusbar {
+		font-size: 0.8125rem;
+	}
+	.statusbar .seg-title,
+	.statusbar .seg-theme,
+	.statusbar .seg-net-label {
+		display: none;
+	}
+	.statusbar .seg-time {
+		min-width: 0;
+	}
+	.statusbar .sb-left,
+	.statusbar .sb-right {
+		padding: 0 0.25rem;
+	}
+}
+
+/* Form controls follow the theme (the forms plugin defaults to white) */
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+textarea {
+	background-color: color-mix(in srgb, var(--c-text) 5%, var(--c-base));
+	color: var(--c-text);
+	border-color: color-mix(in srgb, var(--c-text) 25%, var(--c-base));
+}
+select {
+	color: var(--c-text);
+	border-color: color-mix(in srgb, var(--c-text) 25%, var(--c-base));
+}
+::placeholder {
+	color: var(--c-subtext0);
+	opacity: 1;
+}
+
+/* Small screens: page titles that fit and read well */
+@media (max-width: 640px) {
+	main h1.text-4xl {
+		font-size: 1.625rem;
+		line-height: 1.3;
+	}
+	main header .text-lg {
+		font-size: 1rem;
 	}
 }
 

@@ -23,6 +23,7 @@
 	<button
 		type="button"
 		title={`Tema: ${labelOf(current)}`}
+		aria-label={`Tema: ${labelOf(current)}`}
 		aria-haspopup="menu"
 		aria-expanded={open}
 		class="btn-terminal inline-flex items-center gap-2"
@@ -33,7 +34,7 @@
 			<path d="M12 2a10 10 0 100 20 1 1 0 000-2 8 8 0 110-16 1 1 0 000-2z" />
 			<path d="M12 4a8 8 0 018 8 1 1 0 01-2 0 6 6 0 00-6-6 1 1 0 010-2z" />
 		</svg>
-		<span class="text-sm font-medium">{labelOf(current)}</span>
+		<span class="hidden text-sm font-medium sm:inline">{labelOf(current)}</span>
 		<svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true">
 			<path
 				fill-rule="evenodd"

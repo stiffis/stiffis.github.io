@@ -13,7 +13,7 @@
 		<div class="relative flex items-center justify-between gap-3 py-3 md:py-4">
 			<a
 				href={resolve('/')}
-				class="cursor-blink truncate text-base font-bold text-gray-900 transition-colors hover:text-blue-600 sm:text-lg md:text-xl"
+				class="cursor-blink truncate text-sm font-bold min-[400px]:text-base text-gray-900 transition-colors hover:text-blue-600 sm:text-lg md:text-xl"
 				class:text-blue-600={currentPath === '/'}
 			>
 				<span class="prompt">❯</span>Caffeine Overflow
@@ -25,7 +25,7 @@
 			</div>
 
 			<div
-				class="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-8 md:flex"
+				class="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-8 lg:flex"
 			>
 				<a
 					href={resolve('/blog')}
@@ -54,7 +54,7 @@
 			</div>
 		</div>
 
-		<div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pb-3 md:hidden">
+		<div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pb-3 lg:hidden">
 			<a
 				href={resolve('/blog')}
 				class="font-medium text-gray-700 underline underline-offset-4 transition-colors hover:text-blue-600"

@@ -305,6 +305,12 @@
 		color: var(--prose-primary);
 	}
 
+	/* The typography plugin decorates inline code with backticks; drop them */
+	.prose :global(code::before),
+	.prose :global(code::after) {
+		content: none;
+	}
+
 	/* Code - blocks */
 	.prose :global(pre) {
 		background: var(--prose-code-bg);
@@ -488,6 +494,21 @@
 		.prose :global(pre) {
 			margin-inline: -1rem;
 			border-radius: 0;
+		}
+
+		.prose :global(th),
+		.prose :global(td) {
+			padding: 0.5rem 0.625rem;
+			min-width: 6.5rem;
+		}
+	}
+
+	/* Wide tables scroll sideways instead of squeezing or overflowing the page */
+	@media (max-width: 767px) {
+		.prose :global(table) {
+			display: block;
+			overflow-x: auto;
+			font-size: 0.875rem;
 		}
 	}
 </style>

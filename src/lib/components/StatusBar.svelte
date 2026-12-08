@@ -67,7 +67,7 @@
 		<span class="seg seg-net" title={online ? 'Conexión en línea' : 'Conexión perdida'}>
 			<span class={`seg-dot ${online ? 'online' : 'offline'}`} aria-hidden="true"></span>
 			<span class="sr-only">{online ? 'Online' : 'Offline'}</span>
-			<span aria-hidden="true">{online ? 'Online' : 'Offline'}</span>
+			<span class="seg-net-label" aria-hidden="true">{online ? 'Online' : 'Offline'}</span>
 		</span>
 		<button
 			class="seg seg-theme clickable"
