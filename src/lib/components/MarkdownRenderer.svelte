@@ -1,5 +1,7 @@
 <script module lang="ts">
-	import { Marked } from 'marked';
+	import { Marked, type TokenizerAndRendererExtension } from 'marked';
+	import katex from 'katex';
+	import 'katex/dist/katex.min.css';
 	import hljs from 'highlight.js/lib/core';
 	import bash from 'highlight.js/lib/languages/bash';
 	import c from 'highlight.js/lib/languages/c';
@@ -76,6 +78,40 @@
 	let usedSlugs: Record<string, number> = {};
 
 	const markdownParser = new Marked({ gfm: true, breaks: true });
+
+	function renderTex(tex: string, displayMode: boolean) {
+		return katex.renderToString(tex, { displayMode, throwOnError: false });
+	}
+
+	// LaTeX math, rendered at build time: $$...$$ on its own lines for display
+	// math, $...$ inline. The inline form never opens on "$" followed by a digit
+	// or a space, so prices like "$40 billion" stay plain text.
+	const blockMath: TokenizerAndRendererExtension = {
+		name: 'blockMath',
+		level: 'block',
+		start: (src) => src.match(/^\$\$/m)?.index,
+		tokenizer(src) {
+			const match = /^\$\$\n?([\s\S]+?)\n?\$\$[ \t]*(?:\n|$)/.exec(src);
+			if (match) return { type: 'blockMath', raw: match[0], text: match[1].trim() };
+		},
+		renderer: (token) => `<div class="math-display">${renderTex(token.text, true)}</div>\n`
+	};
+
+	const inlineMath: TokenizerAndRendererExtension = {
+		name: 'inlineMath',
+		level: 'inline',
+		start: (src) => {
+			const index = src.indexOf('$');
+			return index < 0 ? undefined : index;
+		},
+		tokenizer(src) {
+			const match = /^\$(?![\s\d$])((?:\\.|[^\\$\n])+?)(?<!\s)\$(?!\d)/.exec(src);
+			if (match) return { type: 'inlineMath', raw: match[0], text: match[1] };
+		},
+		renderer: (token) => renderTex(token.text, false)
+	};
+
+	markdownParser.use({ extensions: [blockMath, inlineMath] });
 
 	markdownParser.use({
 		renderer: {
@@ -475,6 +511,106 @@
 		font-style: italic;
 	}
 
+	/* Display math scrolls sideways on narrow screens instead of overflowing */
+	.prose :global(.math-display) {
+		margin: 1.5rem 0;
+		overflow-x: auto;
+		overflow-y: hidden;
+	}
+	.prose :global(.katex) {
+		font-size: 1.1em;
+	}
+
+	/* Inline SVG figures (colors follow the active theme) */
+	.prose :global(figure.fig) {
+		margin: 2rem auto;
+		max-width: 32rem;
+	}
+	.prose :global(figure.fig svg) {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+	}
+	.prose :global(figure.fig figcaption) {
+		margin-top: 0.5rem;
+		font-size: 0.875rem;
+		text-align: center;
+		color: var(--c-subtext0);
+	}
+	.prose :global(.fig-axis) {
+		stroke: var(--c-subtext0);
+		opacity: 0.6;
+	}
+	.prose :global(.fig-grid) {
+		stroke: var(--c-subtext0);
+		stroke-dasharray: 3 4;
+		opacity: 0.35;
+	}
+	.prose :global(.fig-text) {
+		fill: var(--c-text);
+		font-size: 13px;
+	}
+	.prose :global(.fig-muted) {
+		fill: var(--c-subtext0);
+		font-size: 12px;
+	}
+	.prose :global(.fig-curve),
+	.prose :global(.fig-line),
+	.prose :global(.fig-walk) {
+		fill: none;
+		stroke-linejoin: round;
+		stroke-linecap: round;
+	}
+	.prose :global(.fig-curve) {
+		stroke: var(--c-accent);
+		stroke-width: 2;
+	}
+	.prose :global(.fig-walk) {
+		stroke: var(--c-orange);
+		stroke-width: 7;
+		opacity: 0.4;
+	}
+	.prose :global(.fig-start),
+	.prose :global(.fig-local),
+	.prose :global(.fig-global) {
+		stroke: var(--c-base);
+		stroke-width: 2;
+	}
+	.prose :global(.fig-start) {
+		fill: var(--c-text);
+	}
+	.prose :global(.fig-local) {
+		fill: var(--c-orange);
+	}
+	.prose :global(.fig-global) {
+		fill: var(--c-green);
+	}
+	.prose :global(.fig-line) {
+		stroke-width: 2;
+	}
+	.prose :global(.fig-t-hot) {
+		stroke: var(--c-accent);
+	}
+	.prose :global(.fig-t-mid) {
+		stroke: var(--c-accent);
+		stroke-dasharray: 7 4;
+		opacity: 0.75;
+	}
+	.prose :global(.fig-t-cold) {
+		stroke: var(--c-accent);
+		stroke-dasharray: 2 4;
+		opacity: 0.55;
+	}
+	.prose :global(.fig-sa) {
+		stroke: var(--c-accent);
+		stroke-width: 1.5;
+	}
+	.prose :global(.fig-hc) {
+		stroke: var(--c-orange);
+		stroke-dasharray: 7 4;
+	}
+
 	/* Small screen adjustments */
 	@media (max-width: 640px) {
 		.prose {
@@ -494,6 +630,13 @@
 		.prose :global(pre) {
 			margin-inline: -1rem;
 			border-radius: 0;
+		}
+
+		.prose :global(.fig-text) {
+			font-size: 15px;
+		}
+		.prose :global(.fig-muted) {
+			font-size: 14px;
 		}
 
 		.prose :global(th),

@@ -35,11 +35,11 @@ The idea had precedents: in 1928, Ralph Hartley (also at Bell) proposed measurin
 
 The information of an event depends only on its probability. The less likely it is, the more surprise, the more information:
 
-\`\`\`
-I(x) = −log₂ p(x)
-\`\`\`
+$$
+I(x) = -\\log_2 p(x)
+$$
 
-Why a logarithm? Because we want the information of two independent events to **add up**. If you flip two coins, the probabilities multiply (½ · ½ = ¼), but intuitively you learned "twice as much". The logarithm turns products into sums: −log₂(¼) = 2 = 1 + 1.
+Why a logarithm? Because we want the information of two independent events to **add up**. If you flip two coins, the probabilities multiply ($\\tfrac{1}{2} \\cdot \\tfrac{1}{2} = \\tfrac{1}{4}$), but intuitively you learned "twice as much". The logarithm turns products into sums: $-\\log_2 \\tfrac{1}{4} = 2 = 1 + 1$.
 
 The unit, in base 2, is the **bit**: the information you get from the answer to a yes-or-no question whose two answers are equally likely. (The word was suggested by John Tukey, and Shannon credits him in the paper.)
 
@@ -57,9 +57,9 @@ Look at what the table says: winning the lottery carries about 24 bits, the same
 
 The information of a single event is useful, but what really matters is the source: how much information does it produce, on average, per symbol? That is **entropy**:
 
-\`\`\`
-H(X) = −Σ p(x) · log₂ p(x)
-\`\`\`
+$$
+H(X) = -\\sum_{x} p(x) \\log_2 p(x)
+$$
 
 It is just the surprise of each outcome, weighted by how often it happens. Some examples:
 
@@ -104,9 +104,9 @@ Shannon proved it was wrong.
 
 Every noisy channel has a **capacity** C, a number that depends only on the channel. For the binary symmetric channel:
 
-\`\`\`
-C = 1 − H(p)
-\`\`\`
+$$
+C = 1 - H(p)
+$$
 
 The **channel coding theorem** says:
 
@@ -261,11 +261,11 @@ La idea tenía antecedentes: en 1928, Ralph Hartley (también de Bell) propuso m
 
 La información de un evento depende solo de su probabilidad. Cuanto menos probable, más sorpresa, más información:
 
-\`\`\`
-I(x) = −log₂ p(x)
-\`\`\`
+$$
+I(x) = -\\log_2 p(x)
+$$
 
-¿Por qué un logaritmo? Porque queremos que la información de dos eventos independientes se **sume**. Si lanzas dos monedas, las probabilidades se multiplican (½ · ½ = ¼), pero intuitivamente aprendiste "el doble". El logaritmo convierte productos en sumas: −log₂(¼) = 2 = 1 + 1.
+¿Por qué un logaritmo? Porque queremos que la información de dos eventos independientes se **sume**. Si lanzas dos monedas, las probabilidades se multiplican ($\\tfrac{1}{2} \\cdot \\tfrac{1}{2} = \\tfrac{1}{4}$), pero intuitivamente aprendiste "el doble". El logaritmo convierte productos en sumas: $-\\log_2 \\tfrac{1}{4} = 2 = 1 + 1$.
 
 La unidad, en base 2, es el **bit**: la información que te da la respuesta a una pregunta de sí o no cuyas dos respuestas son igual de probables. (La palabra se la sugirió John Tukey, y Shannon le da el crédito en el artículo.)
 
@@ -283,9 +283,9 @@ Fíjate en lo que dice la tabla: ganar la lotería contiene unos 24 bits, lo mis
 
 La información de un evento aislado es útil, pero lo que de verdad interesa es la fuente: ¿cuánta información produce, en promedio, cada símbolo que emite? Eso es la **entropía**:
 
-\`\`\`
-H(X) = −Σ p(x) · log₂ p(x)
-\`\`\`
+$$
+H(X) = -\\sum_{x} p(x) \\log_2 p(x)
+$$
 
 Es simplemente la sorpresa de cada resultado, ponderada por lo seguido que ocurre. Algunos ejemplos:
 
@@ -330,9 +330,9 @@ Shannon demostró que estaba equivocada.
 
 Todo canal con ruido tiene una **capacidad** C, un número que depende solo del canal. Para el canal binario simétrico:
 
-\`\`\`
-C = 1 − H(p)
-\`\`\`
+$$
+C = 1 - H(p)
+$$
 
 El **teorema de codificación de canal** dice:
 
