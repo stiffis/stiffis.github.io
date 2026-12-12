@@ -14,6 +14,36 @@
 
 	const posts: Post[] = [
 		{
+			id: 15,
+			title: {
+				en: 'Are We Free? What the Game of Life Says About Free Will',
+				es: '¿Somos Libres? Lo que el Juego de la Vida Dice del Libre Albedrío'
+			},
+			excerpt: {
+				en: "Hume, Schopenhauer, Conway's Game of Life, and the question of whether we can be free in a universe that follows rules.",
+				es: 'Hume, Schopenhauer, el Juego de la Vida de Conway y la pregunta de si podemos ser libres en un universo que sigue reglas.'
+			},
+			date: '2026-12-12',
+			slug: 'somos-libres',
+			path: '/blog/somos-libres',
+			hashtags: ['#philosophy', '#freewill', '#metaphysics', '#computation', '#life']
+		},
+		{
+			id: 14,
+			title: {
+				en: 'Simulated Annealing: Why Sometimes You Have to Get Worse to Get Better',
+				es: 'Recocido Simulado: Por Qué a Veces Hay que Empeorar para Mejorar'
+			},
+			excerpt: {
+				en: 'How an algorithm borrowed from metallurgy escapes mediocre solutions, and what that says about changing course.',
+				es: 'Cómo un algoritmo inspirado en la metalurgia escapa de las soluciones mediocres, y qué dice eso sobre cambiar de rumbo.'
+			},
+			date: '2026-12-12',
+			slug: 'recocido-simulado',
+			path: '/blog/recocido-simulado',
+			hashtags: ['#algorithms', '#optimization', '#life', '#growth']
+		},
+		{
 			id: 13,
 			title: {
 				en: 'Philosophers in Love',
