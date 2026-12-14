@@ -67,5 +67,11 @@
 			"help": "Mostrar u ocultar esta ayuda",
 			"escape": "Cancelar, salir de un campo de texto"
 		}
+	},
+	"share": {
+		"title": "Comparte este post",
+		"copy": "Copiar enlace",
+		"copied": "¡Enlace copiado!",
+		"native": "Compartir"
 	}
 }

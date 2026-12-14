@@ -66,5 +66,11 @@
 			"help": "Show or hide this help",
 			"escape": "Cancel, leave a text field"
 		}
+	},
+	"share": {
+		"title": "Share this post",
+		"copy": "Copy link",
+		"copied": "Link copied!",
+		"native": "Share"
 	}
 }
