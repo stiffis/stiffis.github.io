@@ -547,6 +547,14 @@
 		stroke-dasharray: 3 4;
 		opacity: 0.35;
 	}
+	/* A thin halo in the page color keeps labels readable over lines */
+	.prose :global(.fig-text),
+	.prose :global(.fig-muted) {
+		paint-order: stroke;
+		stroke: var(--c-base);
+		stroke-width: 3px;
+		stroke-linejoin: round;
+	}
 	.prose :global(.fig-text) {
 		fill: var(--c-text);
 		font-size: 13px;
@@ -605,6 +613,17 @@
 	.prose :global(.fig-sa) {
 		stroke: var(--c-accent);
 		stroke-width: 1.5;
+	}
+	.prose :global(.fig-traj) {
+		fill: none;
+		stroke: var(--c-subtext0);
+		stroke-width: 1;
+		opacity: 0.45;
+	}
+	.prose :global(.fig-dot) {
+		fill: var(--c-accent);
+		stroke: var(--c-base);
+		stroke-width: 2;
 	}
 	.prose :global(.fig-hc) {
 		stroke: var(--c-orange);

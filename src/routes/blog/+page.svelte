@@ -14,6 +14,36 @@
 
 	const posts: Post[] = [
 		{
+			id: 17,
+			title: {
+				en: 'You Only Live One Path: Ergodicity, Risk, and Time',
+				es: 'Solo Vives una Trayectoria: Ergodicidad, Riesgo y Tiempo'
+			},
+			excerpt: {
+				en: 'A coin bet that wins on average and ruins almost everyone who plays it, and what it teaches about risk, time, and the life we actually live.',
+				es: 'Una apuesta con una moneda que gana en promedio y arruina a casi todos los que la juegan, y lo que enseña sobre el riesgo, el tiempo y la vida que de verdad vivimos.'
+			},
+			date: '2026-12-13',
+			slug: 'solo-vives-una-trayectoria',
+			path: '/blog/solo-vives-una-trayectoria',
+			hashtags: ['#economics', '#probability', '#risk', '#metaphysics', '#life']
+		},
+		{
+			id: 16,
+			title: {
+				en: 'Good Enough: Herbert Simon and the Myth of the Optimum',
+				es: 'Lo Suficientemente Bueno: Herbert Simon y el Mito del Óptimo'
+			},
+			excerpt: {
+				en: 'The economist who helped found artificial intelligence, why nobody really optimizes, and what we gain by settling for "good enough".',
+				es: 'El economista que ayudó a fundar la inteligencia artificial, por qué nadie optimiza de verdad y qué ganamos al conformarnos con "lo suficiente".'
+			},
+			date: '2026-12-13',
+			slug: 'lo-suficientemente-bueno',
+			path: '/blog/lo-suficientemente-bueno',
+			hashtags: ['#economics', '#ai', '#decisions', '#psychology', '#life']
+		},
+		{
 			id: 15,
 			title: {
 				en: 'Are We Free? What the Game of Life Says About Free Will',
