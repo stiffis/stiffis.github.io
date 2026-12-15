@@ -14,6 +14,21 @@ export type Post = {
 // images, the sitemap, and the post meta tags all read from this list.
 export const posts: Post[] = [
 	{
+		id: 18,
+		title: {
+			en: 'Can the Law Be an Algorithm? Rules, Exceptions, and Judges',
+			es: '¿Puede la Ley Ser un Algoritmo? Reglas, Excepciones y Jueces'
+		},
+		excerpt: {
+			en: 'Leibniz dreamed of settling disputes by calculating. What happens when people try to turn the law into a program, and why the law still needs judges.',
+			es: 'Leibniz soñaba con resolver los pleitos calculando. Lo que pasa cuando se intenta convertir la ley en un programa, y por qué el derecho sigue necesitando jueces.'
+		},
+		date: '2026-12-15',
+		slug: 'puede-la-ley-ser-un-algoritmo',
+		path: '/blog/puede-la-ley-ser-un-algoritmo',
+		hashtags: ['#law', '#philosophy', '#computation', '#logic', '#ai']
+	},
+	{
 		id: 17,
 		title: {
 			en: 'You Only Live One Path: Ergodicity, Risk, and Time',
