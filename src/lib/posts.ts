@@ -14,6 +14,51 @@ export type Post = {
 // images, the sitemap, and the post meta tags all read from this list.
 export const posts: Post[] = [
 	{
+		id: 21,
+		title: {
+			en: 'The Market as a Computer: Kantorovich, Hayek, and Shadow Prices',
+			es: 'El Mercado como Computadora: Kantorovich, Hayek y los Precios Sombra'
+		},
+		excerpt: {
+			en: 'A Soviet mathematician tried to plan production and found prices hidden in the equations. What linear programming says about what a price is, and where the knowledge it carries lives.',
+			es: 'Un matemático soviético intentó planificar la producción y encontró precios escondidos en las ecuaciones. Lo que la programación lineal dice sobre qué es un precio y dónde vive el conocimiento que lleva.'
+		},
+		date: '2026-12-22',
+		slug: 'el-mercado-como-computadora',
+		path: '/blog/el-mercado-como-computadora',
+		hashtags: ['#economics', '#math', '#optimization', '#computation', '#metaphysics']
+	},
+	{
+		id: 20,
+		title: {
+			en: 'The Paradox of Efficient Markets: Bachelier, Chance, and Information',
+			es: 'La Paradoja de los Mercados Eficientes: Bachelier, el Azar y la Información'
+		},
+		excerpt: {
+			en: 'Why prices should move at random, why we see patterns in them anyway, and the proof that a perfectly efficient market cannot exist.',
+			es: 'Por qué los precios deberían moverse al azar, por qué igual vemos patrones en ellos, y la demostración de que un mercado perfectamente eficiente no puede existir.'
+		},
+		date: '2026-12-22',
+		slug: 'la-paradoja-de-los-mercados-eficientes',
+		path: '/blog/la-paradoja-de-los-mercados-eficientes',
+		hashtags: ['#economics', '#finance', '#probability', '#math', '#information']
+	},
+	{
+		id: 19,
+		title: {
+			en: 'What Is Money? Stones, Cigarettes, and Shared Beliefs',
+			es: '¿Qué Es el Dinero? Piedras, Cigarrillos y Creencias Compartidas'
+		},
+		excerpt: {
+			en: 'A stone at the bottom of the sea that kept being used to pay, three people who cannot trade, and the mathematics of why something becomes money only because everyone expects others to accept it.',
+			es: 'Una piedra en el fondo del mar que se siguió usando para pagar, tres personas que no pueden comerciar, y las matemáticas de por qué algo se vuelve dinero solo porque todos esperan que los demás lo acepten.'
+		},
+		date: '2026-12-22',
+		slug: 'que-es-el-dinero',
+		path: '/blog/que-es-el-dinero',
+		hashtags: ['#economics', '#money', '#gametheory', '#metaphysics', '#history']
+	},
+	{
 		id: 18,
 		title: {
 			en: 'Can the Law Be an Algorithm? Rules, Exceptions, and Judges',

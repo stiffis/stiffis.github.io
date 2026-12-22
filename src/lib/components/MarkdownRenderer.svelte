@@ -469,6 +469,7 @@
 
 	.prose :global(th) {
 		background: var(--prose-code-bg);
+		color: var(--c-text);
 		font-weight: 600;
 		text-align: left;
 	}
@@ -628,6 +629,29 @@
 	.prose :global(.fig-hc) {
 		stroke: var(--c-orange);
 		stroke-dasharray: 7 4;
+	}
+	.prose :global(.fig-region) {
+		fill: var(--c-accent);
+		opacity: 0.16;
+	}
+	.prose :global(.fig-bound) {
+		stroke: var(--c-text);
+		stroke-width: 1.5;
+		opacity: 0.55;
+	}
+	.prose :global(.fig-s1),
+	.prose :global(.fig-s2),
+	.prose :global(.fig-s3) {
+		stroke-width: 1.5;
+	}
+	.prose :global(.fig-s1) {
+		stroke: var(--c-accent);
+	}
+	.prose :global(.fig-s2) {
+		stroke: var(--c-orange);
+	}
+	.prose :global(.fig-s3) {
+		stroke: var(--c-green);
 	}
 
 	/* Small screen adjustments */
