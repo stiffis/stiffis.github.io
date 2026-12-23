@@ -14,6 +14,21 @@ export type Post = {
 // images, the sitemap, and the post meta tags all read from this list.
 export const posts: Post[] = [
 	{
+		id: 22,
+		title: {
+			en: "Molyneux's Problem: Would a Blind Person Recognise What They See for the First Time?",
+			es: 'El Problema de Molyneux: ¿Reconocería un Ciego lo que Ve por Primera Vez?'
+		},
+		excerpt: {
+			en: 'A question sent to John Locke in 1688, three centuries of argument between philosophers, an experiment in India in 2011, and what an AI model that links images and words has to say about it.',
+			es: 'Una pregunta enviada a John Locke en 1688, tres siglos de discusión entre filósofos, un experimento en India en 2011, y lo que tiene que decir un modelo de IA que une imágenes y palabras.'
+		},
+		date: '2026-12-23',
+		slug: 'el-problema-de-molyneux',
+		path: '/blog/el-problema-de-molyneux',
+		hashtags: ['#philosophy', '#cognitivescience', '#psychology', '#ai', '#math']
+	},
+	{
 		id: 21,
 		title: {
 			en: 'The Market as a Computer: Kantorovich, Hayek, and Shadow Prices',
